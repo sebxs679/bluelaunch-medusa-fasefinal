@@ -1,0 +1,31 @@
+{
+  "schema": "rocket-tec-bitacora/1",
+  "id": "32328910-89eb-409d-90c6-d5d23f1463b1",
+  "folio": "BETA-2-G504-E02-R32328910-89eb-409d-90c6-d5d23f1463b1",
+  "campus": "Sinaloa",
+  "ventana": "BETA-2",
+  "creada": "2026-12-02T19:37:51.933Z",
+  "actualizada": "2026-12-03T02:31:46.690Z",
+  "datos": {
+    "grupo": "504",
+    "equipo": "02",
+    "fecha": "2026-11-27",
+    "hora": "09:58",
+    "version": "PLA",
+    "masa": "47.3",
+    "motor": "Estes A10-3T",
+    "motores_restantes": "1",
+    "resultado": "Encendió y salió de la base",
+    "recuperacion": "Recuperado completo",
+    "trayectoria": "Principalmente vertical",
+    "paracaidas": "Se desplegó completamente",
+    "sensor": "No se utilizó sensor",
+    "observaciones": "El cohete salió de la base y ascendió verticalmente con ligeras desviaciones hacia uno de los lados, al llegar al apogeo, el paracaídas se eyecto y se desplegó correctamente, el paracaídas tuvo un descenso suave, el viento hizo que el paracaídas tomara dirección hacia los arboles y que quedara atorado en un rama de un árbol. El paracaídas fue recuperado correctamente. El paracaídas sufrió una pequeña quemadura, tuvimos que remplazarlo.",
+    "explicacion": "El cohete salió correctamente y con una dirección vertical ya que poseía alerones que ayudaron a guiarlo. El paracaídas salió correctamente pero recibió una pequeña quemadura, suponemos que a pesar de llevar la misma cantidad de papel que el lanzamiento anterior, hubo un hueco por el que el fuego de la explosión pudo pasar y por eso se quemo. El paracaídas se fue hacia los arboles ya que su tamaño hacia que el viento lo empujara mas fácilmente. ",
+    "mejora": "Utilizar el portamotor y la ojiva de PLA Aero para poder simular un lanzamiento final. \nReducir el tamaño del paracaídas para que el viento tenga un efecto menor en su trayectoria.",
+    "nombre_equipo": "BLUE LAUNCH",
+    "autorizacion_foto": "Sin fotografía"
+  },
+  "foto": null,
+  "logo": "logo-equipo.png"
+}

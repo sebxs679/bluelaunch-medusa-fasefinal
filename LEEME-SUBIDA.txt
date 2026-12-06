@@ -1,0 +1,7 @@
+SITIO COMPLETO BLUE LAUNCH
+
+Descomprime el ZIP. Desde la raíz del repositorio, sube todos los archivos y la carpeta assets contenidos aquí. Conserva assets junto a index.html. Guarda con Commit changes. No subas el ZIP.
+
+Incluye todas las actualizaciones de equipo, lanzamientos y RPL, fotografías optimizadas para web, gráficas originales, video lento y reproductor YouTube para el video normal. MATLAB y las demás evidencias no entregadas conservan sus espacios pendientes.
+
+No hace falta aplicar actualizacion-RPL.zip aparte. Esta entrega ya contiene esos cambios.

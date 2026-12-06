@@ -1,0 +1,87 @@
+{
+  "app": "Rocket Physics Lab Sinaloa",
+  "version": 1,
+  "design": {
+    "type": "estes",
+    "name": "Equipo02_CoheteFinal",
+    "nose": {
+      "shape": "parabolic",
+      "material": "pla-aero",
+      "length": 100,
+      "diameter": 28,
+      "mass": 4.6
+    },
+    "body": {
+      "length": 215.9,
+      "diameter": 28,
+      "mass": 6
+    },
+    "sheet": {
+      "orientation": "short",
+      "gsm": 120,
+      "thickness": 0.15
+    },
+    "fins": {
+      "count": 4,
+      "rootChord": 70,
+      "tipChord": 18,
+      "span": 24,
+      "sweep": 52,
+      "thickness": 1.95,
+      "profile": "square",
+      "offsetFromAft": -34,
+      "mass": 3.4,
+      "material": "pla-aero"
+    },
+    "motorMount": {
+      "mass": 3.7,
+      "material": "pla-aero"
+    },
+    "recovery": {
+      "kind": "parachute",
+      "diameter": 310,
+      "cd": 0.75,
+      "mass": 7.3,
+      "position": 219.99999999999997,
+      "deployment": "ejection",
+      "shape": "hexagonal",
+      "lineLength": 266,
+      "chuteModel": "linear"
+    },
+    "altimeter": {
+      "included": true,
+      "mass": 12,
+      "position": 101.5,
+      "brand": "Estes"
+    },
+    "extras": [
+      {
+        "name": "Papel retardante",
+        "mass": 1.6,
+        "position": 277.9
+      },
+      {
+        "name": "Masa X",
+        "mass": 0.6,
+        "position": 195.89999999999998
+      }
+    ],
+    "launch": {
+      "altitude": 31,
+      "temperature": 23,
+      "guideLength": 0.9,
+      "latitude": 24.803481898202467,
+      "longitude": -107.42184612004215
+    },
+    "motor": {
+      "id": "A10-3T",
+      "included": true,
+      "thrust": "average",
+      "burnDrag": true,
+      "coastDrag": false,
+      "fallDrag": false,
+      "mass": 8,
+      "propellant": 3
+    }
+  }
+}
