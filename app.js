@@ -82,48 +82,6 @@ document.addEventListener('click', (event) => {
   }
 });
 
-const eventClock = byId('contador').querySelector('.event-panel');
-const eventDate = Date.parse(byId('contador').querySelector('time').dateTime);
-const eventDigits = ['event-days', 'event-hours', 'event-minutes', 'event-seconds'].map(byId);
-let previousSecond;
-
-function tickVolume(rect, viewportHeight) {
-  const distance = Math.abs(rect.top + rect.height / 2 - viewportHeight / 2);
-  const radius = (viewportHeight + rect.height) / 2 + 100;
-  const proximity = Math.max(0, 1 - distance / radius);
-  return .032 * proximity ** 2;
-}
-
-function updateEventClock() {
-  const remaining = Math.max(0, eventDate - Date.now());
-  const seconds = Math.ceil(remaining / 1000);
-  const changed = previousSecond !== undefined && seconds < previousSecond;
-  previousSecond = seconds;
-
-  const values = [
-    Math.floor(seconds / 86400),
-    Math.floor(seconds / 3600) % 24,
-    Math.floor(seconds / 60) % 60,
-    seconds % 60,
-  ];
-  eventDigits.forEach((element, index) => {
-    element.textContent = String(values[index]).padStart(2, '0');
-  });
-
-  if (changed && soundOn && !document.hidden) {
-    const volume = tickVolume(eventClock.getBoundingClientRect(), window.innerHeight);
-    if (volume > .001) playEffect([[760, 490, .055, volume]]);
-  }
-
-  if (remaining > 0) {
-    setTimeout(updateEventClock, (remaining % 1000 || 1000) + 12);
-  } else {
-    byId('event-status').textContent = 'Misión final realizada · 4 de diciembre de 2026 · Recuperación completa · Altura medida: 64 m.';
-  }
-}
-
-updateEventClock();
-
 const music = byId('ambient-music');
 const musicToggle = byId('music-toggle');
 const musicStatus = byId('music-status');
