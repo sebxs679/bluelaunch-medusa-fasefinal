@@ -18,7 +18,7 @@
 - Los permisos de publicación fueron confirmados por el equipo.
 - Fuente de la curva comercial A10-3T: Estes Rockets, enlazada en la página.
 - La puesta a cero del sensor y el criterio de corte de la combustión ya están documentados. La incertidumbre del montaje y del sensor no está cuantificada.
-- Revisar diferencias del borrador del reporte respecto de las evidencias: temperatura/humedad, masa usada para recuperación y versiones de las simulaciones. La página conserva los datos de la bitácora y distingue los modelos.
+- Revisar diferencias del borrador del reporte respecto de las evidencias: temperatura/humedad (bitácora fotografiada: 28 °C y 41 %; reporte: 29 °C y 49 % en una sección, 28 °C y 47 % en otra), masa usada para recuperación y versiones de las simulaciones. La página conserva los datos de la bitácora y distingue los modelos.
 - Verificación visual y reproducción en la versión publicada en móvil y computadora. La fotografía del cohete en el lugar de aterrizaje ya está incluida.
 
 Las fotografías de piezas o los modelos STL documentan componentes; no sustituyen fotografías del proceso de impresión. La descripción del ensamble tampoco equivale a una evidencia fotográfica.
