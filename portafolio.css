@@ -47,3 +47,28 @@
 /* Video vertical con controles de YouTube y enlace alternativo. */
 .p-youtube{display:block;width:100%;max-width:360px;aspect-ratio:9/16;height:auto;margin:0 auto;border:0;background:#080e1b}
 .p-slot>.p-note{padding:0 20px}
+
+/* Evidencia MATLAB: imágenes completas, sin recorte. */
+.matlab-results {grid-column:1 / -1;}
+.matlab-figure img {display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#fff;}
+.matlab-figure a {display:block;}
+.matlab-results th,.matlab-results td {text-align:left;padding:.65rem;border-bottom:1px solid #344259;}
+.matlab-results table {width:100%;}
+
+/* Organización de evidencias por etapa y tipo. */
+.evidence-nav {display:flex;flex-wrap:wrap;gap:.6rem;max-width:1180px;margin:2rem auto;padding:0 24px;}
+.evidence-nav a {padding:.65rem .9rem;border:1px solid #617189;border-radius:999px;color:#e8edf8;text-decoration:none;}
+.evidence-nav a:hover,.evidence-nav a:focus-visible {border-color:#d6b465;color:#d6b465;}
+.evidence-group {margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #344259;scroll-margin-top:100px;}
+.evidence-group > h3 {font-size:1.6rem;color:#d6b465;margin-bottom:1rem;}
+.evidence-group .evidence-group > h3 {font-size:1.25rem;}
+.evidence-group .p-grid {align-items:start;}
+.evidence-group .p-card h4 {font-size:1.15rem;margin:0 0 .8rem;color:#e6edf9;}
+.evidence-image img {width:100%;height:auto;max-height:600px;object-fit:contain;background:#101b2d;display:block;}
+.evidence-group video {width:100%;max-height:520px;object-fit:contain;background:#070d17;}
+.evidence-group .p-table-wrap {overflow-x:auto;margin:1.5rem 0;}
+.evidence-group .p-table {min-width:600px;}
+.equations {overflow-x:auto;background:#0b1423;border-radius:12px;padding:1rem;font-family:Georgia,serif;font-size:1.05rem;}
+.equations p {white-space:nowrap;}
+#fabricacion-piezas .p-grid > article:first-child {grid-column:1/-1;}
+@media(max-width:650px){.evidence-group .p-grid {grid-template-columns:1fr;}.evidence-group > h3 {font-size:1.35rem;}.evidence-nav {padding:0 18px;}}
