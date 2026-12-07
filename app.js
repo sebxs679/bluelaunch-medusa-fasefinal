@@ -1,5 +1,5 @@
 // Sebastian Uriarte Ramos | 13 de noviembre de 2026
-// Simulador de vuelo, cuenta regresiva y efectos para Blue Launch.
+// Presentación, sonido y despiece interactivo de Blue Launch.
 'use strict';
 
 const byId = (id) => document.getElementById(id);
@@ -152,9 +152,9 @@ musicToggle.addEventListener('click', () => {
 
 const mascotMessages = [
   '¿Sabías que el apogeo es el punto más alto del vuelo? Ahí la velocidad vertical llega a cero.',
-  'Prueba el simulador con y sin paracaídas. Compara la velocidad justo al aterrizar.',
+  'El paracaídas permitió un descenso controlado durante la misión final.',
   '¿Quieres ver dónde va el sensor? Selecciónalo en el despiece del cohete.',
-  'En el túnel de viento, duplica la velocidad del aire y fíjate en la presión dinámica.',
+  'Las gráficas de RPL muestran cómo cambian las fuerzas durante el vuelo.',
   'Las estrellas fugaces son meteoros. ¡Mira el cielo de la página y atrapa una con la vista!',
   'El motor deja de empujar y el cohete todavía sube un poco por inercia. ¡Fíjate en el cambio de fase!',
 ];
@@ -171,95 +171,6 @@ document.querySelectorAll('.fact button').forEach((button) => {
   });
 });
 
-const sliders = {
-  masa: (value) => value + ' g',
-  empuje: (value) => number.format(value) + ' N',
-  motor: (value) => number.format(value) + ' s',
-  angulo: (value) => value + '°',
-  viento: (value) => number.format(value) + ' m/s',
-};
-const form = byId('controles');
-const parameters = [...form.querySelectorAll('input')];
-for (const [id, format] of Object.entries(sliders)) {
-  const field = byId(id);
-  const output = byId(id + '-val');
-  const update = () => { output.value = format(Number(field.value)); };
-  field.addEventListener('input', update);
-  update();
-}
-
-const phases = ['En plataforma', 'Ascenso con motor', 'Ascenso por inercia', 'Descenso con paracaídas', 'Descenso sin paracaídas', 'En tierra'];
-const startPoint = { t: 0, x: 0, y: 0, vx: 0, vy: 0, phase: 0 };
-
-function calculateFlight() {
-  const mass = Number(byId('masa').value) / 1000;
-  const thrust = Number(byId('empuje').value);
-  const burn = Number(byId('motor').value);
-  const angle = Number(byId('angulo').value) * Math.PI / 180;
-  const parachute = byId('paracaidas').checked;
-  const wind = Number(byId('viento').value);
-  const dt = .005;
-  const burnSteps = Math.round(burn / dt);
-  const gravity = 9.81;
-  const bodyDrag = .0007;
-  const canopyDrag = .065;
-  const deploymentTime = .8;
-  let { x, y, vx, vy } = startPoint;
-  let peak = startPoint;
-  let descentStart = Infinity;
-  const points = [startPoint];
-
-  for (let i = 1; i <= 24000; i += 1) {
-    const time = i * dt;
-    const powered = i <= burnSteps;
-    const priorVx = vx;
-    const priorVy = vy;
-    const airVx = vx - wind;
-    const airSpeed = Math.hypot(airVx, vy);
-    const opening = parachute ? Math.max(0, Math.min(1, (time - descentStart) / deploymentTime)) : 0;
-    const drag = bodyDrag + (canopyDrag - bodyDrag) * opening ** 2;
-    const power = powered ? thrust : 0;
-    vx += (power * Math.sin(angle) - drag * airSpeed * airVx) / mass * dt;
-    vy += ((power * Math.cos(angle) - drag * airSpeed * vy) / mass - gravity) * dt;
-    const nextX = x + vx * dt;
-    const nextY = y + vy * dt;
-    if (nextY <= 0) {
-      const fraction = y / (y - nextY);
-      points.push({
-        t: time - dt * (1 - fraction),
-        x: x + (nextX - x) * fraction,
-        y: 0,
-        vx: priorVx + (vx - priorVx) * fraction,
-        vy: priorVy + (vy - priorVy) * fraction,
-        phase: 5,
-      });
-      break;
-    }
-    x = nextX;
-    y = nextY;
-    if (vy <= 0 && descentStart === Infinity) descentStart = time;
-    const phase = powered ? 1 : time < descentStart ? 2 : parachute ? 3 : 4;
-    const point = { t: time, x, y, vx, vy, phase };
-    if (point.y > peak.y) peak = point;
-    points.push(point);
-  }
-  return { points, peak, end: points.at(-1) };
-}
-
-const plot = byId('trayectoria');
-const ctx = plot.getContext('2d');
-const countdown = byId('cuenta');
-const launch = byId('lanzar');
-let flight;
-let frame;
-let timer;
-let currentIndex = 0;
-let currentPoint = startPoint;
-let currentPhase = '';
-let viewWidth = 20;
-let viewHeight = 40;
-const palette = ['#6884ae', '#f8bc65', '#8dbbff', '#96e3d7', '#f2a28d', '#c7d8f1'];
-
 function sizeCanvas(canvas, context) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -273,18 +184,6 @@ function sizeCanvas(canvas, context) {
   }
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   return [width, height];
-}
-
-function gridStep(limit) {
-  const estimate = limit / 5;
-  const power = 10 ** Math.floor(Math.log10(estimate));
-  return [1, 2, 2.5, 5, 10].find((step) => step * power >= estimate) * power;
-}
-
-function growView(limit, position, blend) {
-  const required = position * 1.14;
-  const target = Math.max(limit, position * 1.4);
-  return Math.max(required, limit + (target - limit) * blend);
 }
 
 function drawRocket(context, x, y, angle, firing) {
@@ -305,189 +204,6 @@ function drawRocket(context, x, y, angle, firing) {
   context.fillRect(-3.5, -.5, 7, 2.5);
   context.restore();
 }
-
-function drawPlot() {
-  if (!ctx) return;
-  const [w, h] = sizeCanvas(plot, ctx);
-  if (!w || !h) return;
-  ctx.clearRect(0, 0, w, h);
-  const left = 45, top = 33, right = w - 23, bottom = h - 48;
-  const px = (x) => left + x / viewWidth * (right - left);
-  const py = (y) => bottom - y / viewHeight * (bottom - top);
-
-  ctx.font = '11px ui-monospace, monospace';
-  ctx.fillStyle = '#9fb1cf';
-  ctx.textAlign = 'right';
-  const yStep = gridStep(viewHeight);
-  for (let i = 0; i <= Math.floor(viewHeight / yStep); i += 1) {
-    const value = i * yStep;
-    const y = py(value);
-    ctx.strokeStyle = i ? '#223450' : '#587198';
-    ctx.beginPath();
-    ctx.moveTo(left, y); ctx.lineTo(right, y);
-    ctx.stroke();
-    ctx.fillText(String(value), left - 8, y + 4);
-  }
-  ctx.textAlign = 'center';
-  const xStep = gridStep(viewWidth);
-  for (let i = 0; i <= Math.floor(viewWidth / xStep); i += 1) {
-    const value = i * xStep;
-    const x = px(value);
-    ctx.strokeStyle = i ? '#223450' : '#587198';
-    ctx.beginPath();
-    ctx.moveTo(x, top); ctx.lineTo(x, bottom);
-    ctx.stroke();
-    ctx.fillText(String(value), x, bottom + 16);
-  }
-  ctx.textAlign = 'left';
-  ctx.fillText('Altura (m)', left, 17);
-  ctx.textAlign = 'center';
-  ctx.fillText('Distancia horizontal (m)', (left + right) / 2, bottom + 35);
-
-  const point = currentPoint;
-  if (flight && point.t > 0) {
-    ctx.lineWidth = 2;
-    ctx.lineCap = 'round';
-    let lastPhase = -1;
-    for (let index = 1; index <= currentIndex; index += 1) {
-      const sample = flight.points[index];
-      const phase = sample.phase === 5 ? flight.points[index - 1].phase : sample.phase;
-      if (phase !== lastPhase) {
-        if (lastPhase !== -1) ctx.stroke();
-        ctx.beginPath();
-        const prior = flight.points[index - 1];
-        ctx.moveTo(px(prior.x), py(prior.y));
-        ctx.strokeStyle = palette[phase];
-        lastPhase = phase;
-      }
-      ctx.lineTo(px(sample.x), py(sample.y));
-    }
-    if (lastPhase === -1) {
-      ctx.beginPath();
-      ctx.moveTo(px(startPoint.x), py(startPoint.y));
-      ctx.strokeStyle = palette[point.phase];
-    }
-    ctx.lineTo(px(point.x), py(point.y));
-    ctx.stroke();
-    ctx.lineWidth = 1;
-  }
-
-  const x = px(point.x);
-  const y = py(point.y);
-  if (point.phase === 3) {
-    ctx.strokeStyle = '#96e3d7';
-    ctx.beginPath();
-    ctx.arc(x, y - 12, 9, Math.PI, 0);
-    ctx.lineTo(x, y - 2); ctx.lineTo(x - 9, y - 12);
-    ctx.stroke();
-    ctx.fillStyle = '#e7effb';
-    ctx.fillRect(x - 2, y - 2, 4, 7);
-  } else {
-    const angle = point.phase === 4 ? Math.PI - Math.atan2(point.vx, -point.vy) : Math.atan2(point.vx, Math.max(.001, point.vy));
-    drawRocket(ctx, x, y - (point.y === 0 ? 8 : 0), angle, point.phase === 1);
-  }
-}
-
-function report(point, status = phases[point.phase]) {
-  if (status !== currentPhase) {
-    byId('fase').textContent = status;
-    currentPhase = status;
-  }
-  byId('altura').textContent = number.format(point.y) + ' m';
-  byId('distancia').textContent = number.format(point.x) + ' m';
-  byId('velocidad').textContent = number.format(Math.hypot(point.vx, point.vy)) + ' m/s';
-  byId('apogeo').textContent = flight && point.t >= flight.peak.t ? number.format(flight.peak.y) + ' m' : '—';
-  byId('tiempo').textContent = number.format(point.t) + ' s';
-}
-
-function lockControls(locked) {
-  for (const input of parameters) input.disabled = locked;
-  launch.disabled = locked;
-}
-
-function reset() {
-  cancelAnimationFrame(frame);
-  clearTimeout(timer);
-  flight = undefined;
-  currentIndex = 0;
-  currentPoint = startPoint;
-  viewWidth = 20;
-  viewHeight = 40;
-  countdown.hidden = true;
-  lockControls(false);
-  report(startPoint);
-  drawPlot();
-}
-byId('reiniciar').addEventListener('click', reset);
-form.addEventListener('input', () => {
-  const parachute = byId('paracaidas').checked;
-  const legend = byId('descenso-leyenda');
-  legend.textContent = parachute ? 'Con paracaídas' : 'Sin paracaídas';
-  legend.classList.toggle('freefall', !parachute);
-  if (flight && !launch.disabled) reset();
-});
-
-function playFlight() {
-  countdown.hidden = true;
-  const start = performance.now();
-  const replaySpeed = Math.max(1, flight.end.t / 13);
-  let lastFrame = start;
-  function animate(now) {
-    const elapsed = reduced.matches ? flight.end.t : (now - start) * replaySpeed / 1000;
-    while (currentIndex < flight.points.length - 1 && flight.points[currentIndex + 1].t <= elapsed) currentIndex += 1;
-    const point = flight.points[currentIndex];
-    const next = flight.points[currentIndex + 1];
-    currentPoint = point;
-    if (next) {
-      const fraction = (elapsed - point.t) / (next.t - point.t);
-      currentPoint = { ...point, t: elapsed };
-      for (const axis of ['x', 'y', 'vx', 'vy']) {
-        currentPoint[axis] += (next[axis] - point[axis]) * fraction;
-      }
-    }
-    const blend = reduced.matches ? 1 : 1 - Math.exp(-(now - lastFrame) / 170);
-    lastFrame = now;
-    const highest = elapsed >= flight.peak.t ? flight.peak.y : currentPoint.y;
-    viewWidth = growView(viewWidth, currentPoint.x, blend);
-    viewHeight = growView(viewHeight, highest, blend);
-    report(currentPoint);
-    drawPlot();
-    if (currentIndex < flight.points.length - 1) {
-      frame = requestAnimationFrame(animate);
-    } else {
-      lockControls(false);
-    }
-  }
-  frame = requestAnimationFrame(animate);
-}
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (launch.disabled) return;
-  if (!soundChoice && !soundOn) setSound(true);
-  reset();
-  flight = calculateFlight();
-  lockControls(true);
-  drawPlot();
-  function step(remaining) {
-    countdown.hidden = false;
-    if (remaining > 0) {
-      countdown.textContent = remaining;
-      report(startPoint, 'Despegue en ' + remaining);
-      const pitch = (3 - remaining) * 100;
-      playEffect([[470 + pitch, 600 + pitch, .26, .18, 0, 'triangle']], remaining === 3);
-      timer = setTimeout(() => step(remaining - 1), 1000);
-      return;
-    }
-    countdown.textContent = '¡Despegue!';
-    report(startPoint, '¡Despegue!');
-    playEffect(launchEffect);
-    timer = setTimeout(playFlight, 430);
-  }
-  step(3);
-});
-new ResizeObserver(drawPlot).observe(plot);
-reset();
 
 const sky = byId('cielo');
 const skyCtx = sky.getContext('2d');
@@ -592,15 +308,16 @@ window.addEventListener('resize', () => {
 updateSky();
 
 const parts = {
+  portamotor: {name: 'Portamotor', category: 'SUJECIÓN', description: 'Pieza de PLA Aero situada en la base, diseñada para alojar el motor. Su silueta corresponde al STL del componente.'},
   ojiva: {
     name: 'Ojiva',
     category: 'AERODINÁMICA',
-    description: 'Es la punta del cohete. Su perfil curvo ayuda a reducir la resistencia del aire durante el ascenso.',
+    description: 'Ojiva parabólica de PLA Aero de 130 mm. Se coloca sin adhesivo; el tapón inferior roscado sostiene el clip al que se amarra el paracaídas.',
   },
   sensor: {
     name: 'Sensor',
     category: 'MEDICIÓN',
-    description: 'Viaja dentro del fuselaje. Un altímetro barométrico, por ejemplo, usa los cambios de presión para estimar la altura y localizar el apogeo.',
+    description: 'Altímetro Estes de 12 g, representado en la zona de la ojiva en el diseño RPL. Registra la altura alcanzada durante el vuelo.',
   },
   paracaidas: {
     name: 'Paracaídas',
@@ -610,7 +327,7 @@ const parts = {
   fuselaje: {
     name: 'Fuselaje',
     category: 'ESTRUCTURA',
-    description: 'Es el cuerpo del cohete. Une la punta con la base y aloja las piezas internas, como el sensor y el paracaídas.',
+    description: 'Tubo de opalina de aproximadamente 216 mm de largo y 28 mm de diámetro. Se fija con cinta de doble cara y cinta adhesiva convencional, con la identidad azul y dorada de Medusa.',
   },
   motor: {
     name: 'Motor',
@@ -620,7 +337,7 @@ const parts = {
   alerones: {
     name: 'Alerones',
     category: 'ESTABILIDAD',
-    description: 'Se colocan cerca de la base. El aire que pasa alrededor de ellos ayuda a corregir pequeñas inclinaciones durante el ascenso.',
+    description: 'Cuatro aletas de PLA Aero situadas en la base. La silueta muestra una aleta del STL original; su función es contribuir a la estabilidad durante el ascenso.',
   },
 };
 const anatomy = byId('despiece');
@@ -646,131 +363,3 @@ viewButton.addEventListener('click', () => {
   byId('anatomy-view').textContent = assembled ? 'VISTA ENSAMBLADA' : 'VISTA DESPIEZADA';
 });
 
-const windCanvas = byId('wind-canvas');
-const windContext = windCanvas.getContext('2d');
-const windSpeed = byId('wind-speed');
-const windAngle = byId('wind-angle');
-const airDensity = 1.225;
-let windOffset = 0;
-let lastWindFrame;
-let windFrame;
-let windVisible = false;
-
-function renderWind() {
-  if (!windContext) return;
-  const [width, height] = sizeCanvas(windCanvas, windContext);
-  if (!width || !height) return;
-  const ctx = windContext;
-  ctx.clearRect(0, 0, width, height);
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const scale = Math.min(width / 420, height / 240, 1.35);
-  const angle = Number(windAngle.value) * Math.PI / 180;
-
-  ctx.strokeStyle = '#22344e';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = width % 28 / 2; x < width; x += 28) {
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, height);
-  }
-  for (let y = height % 28 / 2; y < height; y += 28) {
-    ctx.moveTo(0, y);
-    ctx.lineTo(width, y);
-  }
-  ctx.stroke();
-
-  for (let line = 0; line < 12; line += 1) {
-    const offset = (line - 5.5) * 15;
-    const streamY = (x) => {
-      const localX = (x - centerX) / scale;
-      const influence = Math.exp(-Math.pow((localX - 15) / 95, 4));
-      const gap = Math.sign(offset) * 25 * Math.exp(-Math.abs(offset) / 37);
-      return centerY + scale * (offset + influence * (gap + Math.tan(angle) * localX));
-    };
-    ctx.beginPath();
-    ctx.moveTo(0, streamY(0));
-    for (let x = 4; x <= width + 4; x += 4) ctx.lineTo(x, streamY(x));
-    ctx.strokeStyle = '#719dc980';
-    ctx.stroke();
-    ctx.fillStyle = '#a1e3f5';
-    for (let x = (windOffset + line * 23) % 108; x < width; x += 108) {
-      ctx.beginPath();
-      ctx.arc(x, streamY(x), 1.6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  ctx.save();
-  ctx.translate(centerX, centerY);
-  ctx.rotate(angle);
-  ctx.scale(scale, scale);
-  const shell = ctx.createLinearGradient(0, -13, 0, 13);
-  shell.addColorStop(0, '#e9f2ff');
-  shell.addColorStop(1, '#7291bb');
-  ctx.fillStyle = shell;
-  ctx.strokeStyle = '#c9ddf7';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(-99, 0);
-  ctx.quadraticCurveTo(-74, -11, -54, -11);
-  ctx.lineTo(48, -11);
-  ctx.lineTo(72, -24);
-  ctx.lineTo(89, -24);
-  ctx.lineTo(78, -10);
-  ctx.lineTo(88, -7);
-  ctx.lineTo(88, 7);
-  ctx.lineTo(78, 10);
-  ctx.lineTo(89, 24);
-  ctx.lineTo(72, 24);
-  ctx.lineTo(48, 11);
-  ctx.lineTo(-54, 11);
-  ctx.quadraticCurveTo(-74, 11, -99, 0);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#182e53';
-  ctx.fillRect(-48, -11, 12, 22);
-  ctx.fillStyle = '#eeb962';
-  ctx.fillRect(-36, -11, 5, 22);
-  ctx.restore();
-}
-
-function animateWind(now) {
-  if (lastWindFrame !== undefined) {
-    windOffset = (windOffset + Number(windSpeed.value) * Math.min(now - lastWindFrame, 50) * .0026) % 108;
-  }
-  lastWindFrame = now;
-  renderWind();
-  windFrame = requestAnimationFrame(animateWind);
-}
-
-function updateWindMotion() {
-  cancelAnimationFrame(windFrame);
-  lastWindFrame = undefined;
-  if (windVisible && !reduced.matches && !document.hidden) windFrame = requestAnimationFrame(animateWind);
-}
-
-function updateWindControls() {
-  const speed = Number(windSpeed.value);
-  byId('wind-speed-value').value = speed + ' m/s';
-  byId('wind-angle-value').value = windAngle.value + '°';
-  byId('wind-pressure').value = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 }).format(.5 * airDensity * speed ** 2) + ' Pa';
-  renderWind();
-}
-
-windSpeed.addEventListener('input', updateWindControls);
-windAngle.addEventListener('input', updateWindControls);
-new ResizeObserver(renderWind).observe(windCanvas);
-new IntersectionObserver(([entry]) => {
-  windVisible = entry.isIntersecting;
-  updateWindMotion();
-}).observe(windCanvas);
-reduced.addEventListener('change', updateWindMotion);
-document.addEventListener('visibilitychange', updateWindMotion);
-updateWindControls();
-
-byId('quick-launch').addEventListener('click', () => {
-  byId('simulador').scrollIntoView({ block: 'start' });
-  byId('reiniciar').focus({ preventScroll: true });
-  if (!launch.disabled) form.requestSubmit(launch);
-});
