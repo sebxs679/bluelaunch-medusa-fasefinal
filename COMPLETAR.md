@@ -16,7 +16,7 @@
 - Si se realizó un análisis en SolidWorks Flow Simulation, se requiere evidencia propia para documentarlo.
 - Resumen y versión final del reporte IMRaD para incorporarlos como documentación científica; actualmente no aparecen en el sitio.
 - Los permisos de publicación fueron confirmados por el equipo.
-- Fuente original de la imagen de referencia «A10 Engine (Mini)».
+- Fuente de la curva comercial A10-3T: Estes Rockets, enlazada en la página.
 - Calibración e incertidumbre de la prueba estática; criterio de corte de la señal si se reportan impulso o tiempo de combustión.
 - Revisar diferencias del borrador del reporte respecto de las evidencias: temperatura/humedad, masa usada para recuperación y versiones de las simulaciones. La página conserva los datos de la bitácora y distingue los modelos.
 - Verificación visual y reproducción en la versión publicada en móvil y computadora. Añadir la fotografía del cohete en el lugar de aterrizaje cuando sea proporcionada.

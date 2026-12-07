@@ -282,3 +282,19 @@ footer .brand{color:var(--paper);font-size:1.26rem}
 .anatomy[data-assembled=true] .piece-fins{top:64%;left:calc(50% + 38px);width:48px;height:16%;pointer-events:auto}
 .rocket-piece[aria-pressed=true] img{filter:drop-shadow(0 0 7px #efc878)}
 @media(max-width:720px){.rocket-diagram{min-height:500px}}
+
+/* Despiece: ojiva proporcionada y dos alerones simétricos. */
+.piece-nose{--pos:4%;--piece-height:24%;--hit:52px}
+.piece-body{--pos:35%;--piece-height:48%}
+.piece-fins{--pos:63%;--piece-height:15%;--hit:53px}
+.piece-fins-left{left:calc(50% - 94px)}
+.piece-fins-right{left:calc(50% + 94px)}
+.piece-fins-left img{transform:scaleX(-1)}
+.anatomy[data-assembled=true] .piece-nose{top:5%;height:24%}
+.anatomy[data-assembled=true] .piece-body{top:29%;height:54%;z-index:2}
+.anatomy[data-assembled=true] .piece-fins{top:69%;height:14%;width:42px;pointer-events:none;z-index:1}
+.anatomy[data-assembled=true] .piece-fins-left{left:calc(50% - 35px)}
+.anatomy[data-assembled=true] .piece-fins-right{left:calc(50% + 35px)}
+.anatomy[data-assembled=true] .piece-fins img{pointer-events:auto}
+.anatomy[data-assembled=true] .piece-mount{top:75%}
+.anatomy[data-assembled=true] .piece-motor{top:80%}
