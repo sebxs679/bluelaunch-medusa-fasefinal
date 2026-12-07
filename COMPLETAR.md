@@ -14,7 +14,7 @@
 
 ## Pendiente
 - Las cuatro capturas del análisis de SolidWorks Flow Simulation del paracaídas ya están integradas: dos de flujo axial a 2.10 m/s, una a 2.6 m/s y una ráfaga simulada de 11 km/h.
-- El resumen del abstract ya está en el sitio. Falta corregir y preparar una versión pública del reporte IMRaD antes de enlazarlo: aún contiene instrucciones de plantilla, datos contradictorios y matrículas.
+- El resumen del abstract y el enlace a la versión pública del IMRaD ya están en el sitio. La copia enlazada omite las matrículas de la sección de autores.
 - Los permisos de publicación fueron confirmados por el equipo.
 - Fuente de la curva comercial A10-3T: Estes Rockets, enlazada en la página.
 - La puesta a cero del sensor y el criterio de corte de la combustión ya están documentados. La incertidumbre del montaje y del sensor no está cuantificada.
