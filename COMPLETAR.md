@@ -14,11 +14,11 @@
 
 ## Pendiente
 - Si se realizó un análisis en SolidWorks Flow Simulation, se requiere evidencia propia para documentarlo.
-- Resumen y versión final del reporte IMRaD para incorporarlos como documentación científica; actualmente no aparecen en el sitio.
+- El resumen del abstract ya está en el sitio. Falta corregir y preparar una versión pública del reporte IMRaD antes de enlazarlo: aún contiene instrucciones de plantilla, datos contradictorios y matrículas.
 - Los permisos de publicación fueron confirmados por el equipo.
 - Fuente de la curva comercial A10-3T: Estes Rockets, enlazada en la página.
 - La puesta a cero del sensor y el criterio de corte de la combustión ya están documentados. La incertidumbre del montaje y del sensor no está cuantificada.
 - Revisar diferencias del borrador del reporte respecto de las evidencias: temperatura/humedad, masa usada para recuperación y versiones de las simulaciones. La página conserva los datos de la bitácora y distingue los modelos.
-- Verificación visual y reproducción en la versión publicada en móvil y computadora. Añadir la fotografía del cohete en el lugar de aterrizaje cuando sea proporcionada.
+- Verificación visual y reproducción en la versión publicada en móvil y computadora. La fotografía del cohete en el lugar de aterrizaje ya está incluida.
 
 Las fotografías de piezas o los modelos STL documentan componentes; no sustituyen fotografías del proceso de impresión. La descripción del ensamble tampoco equivale a una evidencia fotográfica.
