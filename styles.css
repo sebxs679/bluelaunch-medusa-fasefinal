@@ -314,3 +314,11 @@ footer .brand{color:var(--paper);font-size:1.26rem}
 .anatomy[data-assembled=true] .piece-fins-left img{transform:scale(-1,-1)}
 .anatomy[data-assembled=true] .piece-fins-right img{transform:scaleY(-1)}
 @media(prefers-reduced-motion:reduce){.rocket-piece{transition:none}}
+
+/* Orientación consistente antes y después del ensamble; la base de la ojiva entra en el tubo. */
+.piece-fins-left img,.anatomy[data-assembled=true] .piece-fins-left img{transform:scale(-1,-1)}
+.piece-fins-right img,.anatomy[data-assembled=true] .piece-fins-right img{transform:scaleY(-1)}
+.anatomy[data-assembled=true] .piece-nose{top:7%;height:25%;z-index:1}
+.anatomy[data-assembled=true] .piece-body{top:29%;z-index:2}
+.anatomy[data-assembled=true] .piece-sensor{z-index:0}
+.anatomy[data-stage="parachute"] .piece-sensor{z-index:0}
