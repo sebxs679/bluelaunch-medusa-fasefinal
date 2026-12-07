@@ -314,10 +314,43 @@ for (const button of partButtons) {
 }
 
 const viewButton = byId('anatomy-toggle');
+const viewLabel = byId('anatomy-view');
+let assemblyTimers = [];
+function clearAssemblyTimers() {
+  assemblyTimers.forEach(clearTimeout);
+  assemblyTimers = [];
+}
 viewButton.addEventListener('click', () => {
-  const assembled = anatomy.dataset.assembled !== 'true';
-  anatomy.dataset.assembled = String(assembled);
-  viewButton.textContent = assembled ? 'Ver despiece' : 'Ver ensamblado';
-  byId('anatomy-view').textContent = assembled ? 'VISTA ENSAMBLADA' : 'VISTA DESPIEZADA';
+  clearAssemblyTimers();
+  if (anatomy.dataset.assembled === 'true' || anatomy.dataset.stage) {
+    anatomy.dataset.assembled = 'false';
+    delete anatomy.dataset.stage;
+    viewButton.textContent = 'Ver ensamblado';
+    viewLabel.textContent = 'VISTA DESPIEZADA';
+    return;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    anatomy.dataset.assembled = 'true';
+    viewButton.textContent = 'Ver despiece';
+    viewLabel.textContent = 'VISTA ENSAMBLADA';
+    return;
+  }
+  // Primero se guarda el sensor en la ojiva; después entra el paracaídas al cuerpo.
+  // La ojiva se coloca al final, una vez acomodado el sistema de recuperación.
+  anatomy.dataset.stage = 'sensor';
+  viewButton.textContent = 'Ver despiece';
+  viewLabel.textContent = '1 / SENSOR EN LA OJIVA';
+  assemblyTimers.push(setTimeout(() => {
+    anatomy.dataset.stage = 'parachute';
+    viewLabel.textContent = '2 / PARACAÍDAS EN EL CUERPO';
+  }, 900));
+  assemblyTimers.push(setTimeout(() => {
+    anatomy.dataset.stage = 'closing';
+    anatomy.dataset.assembled = 'true';
+    viewLabel.textContent = '3 / CERRAR CON LA OJIVA';
+  }, 1850));
+  assemblyTimers.push(setTimeout(() => {
+    delete anatomy.dataset.stage;
+    viewLabel.textContent = 'VISTA ENSAMBLADA';
+  }, 2750));
 });
-

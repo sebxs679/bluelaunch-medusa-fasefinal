@@ -298,3 +298,19 @@ footer .brand{color:var(--paper);font-size:1.26rem}
 .anatomy[data-assembled=true] .piece-fins img{pointer-events:auto}
 .anatomy[data-assembled=true] .piece-mount{top:75%}
 .anatomy[data-assembled=true] .piece-motor{top:80%}
+
+/* Ensamble guiado: primero sensor, después paracaídas, por último ojiva y aletas. */
+.rocket-piece{transition:top .75s ease,left .75s ease,height .75s ease,opacity .5s ease,filter .2s ease}
+.piece-sensor,.piece-canopy{z-index:4}
+.anatomy[data-stage="sensor"] .piece-sensor,
+.anatomy[data-stage="parachute"] .piece-sensor{top:17%;left:50%}
+.anatomy[data-stage="parachute"] .piece-sensor{z-index:1;opacity:.6}
+.anatomy[data-stage="parachute"] .piece-canopy{top:43%;left:50%;z-index:4}
+.anatomy[data-assembled=true] .piece-sensor{top:17%;left:50%;height:7%;z-index:1;opacity:.65}
+.anatomy[data-assembled=true] .piece-canopy{top:41%;left:50%;height:10%;z-index:1;opacity:.65}
+.anatomy[data-assembled=true] .piece-nose{z-index:3}
+.anatomy[data-assembled=true] .piece-body{z-index:2}
+.anatomy[data-assembled=true] .piece-fins{top:77%;height:11%;z-index:3}
+.anatomy[data-assembled=true] .piece-fins-left img{transform:scale(-1,-1)}
+.anatomy[data-assembled=true] .piece-fins-right img{transform:scaleY(-1)}
+@media(prefers-reduced-motion:reduce){.rocket-piece{transition:none}}
